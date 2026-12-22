@@ -1,0 +1,150 @@
+/* Интерактивная модель */
+.p3 {
+  --p3-btn: clamp(46px, 3.8vw, 62px);
+  --p3-space: clamp(16px, 2.2vw, 40px);
+  --p3-type: clamp(16px, 1.36vw, 23px);
+  display: grid;
+  grid-template-areas: "title tools" "stage stage" "note note" "footer footer";
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  background: var(--fog);
+  color: var(--ink);
+  padding: var(--gutter);
+  box-sizing: border-box;
+  isolation: isolate;
+}
+.p3 [hidden], .p3 .p3-min, .p3.is-open .p3-max { display: none }
+.p3.is-open .p3-min { display: inline }
+.p3 .heading { grid-area: title; margin: 0 }
+.p3-tools, .p3-zoom, .p3-footer, .p3-views, .p3-note {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--p3-type);
+  line-height: 1.1;
+  letter-spacing: -.005em;
+}
+.p3-tools { grid-area: tools; gap: var(--p3-space); justify-content: flex-end }
+.p3 button {
+  display: grid;
+  place-items: center;
+  min-width: var(--p3-btn);
+  min-height: var(--p3-btn);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .18s, color .18s, transform .18s;
+}
+.p3 button svg { width: 52%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.65 }
+.p3-zoom button, .p3-full { width: var(--p3-btn) }
+.p3 .p3-full, .p3-views [aria-pressed=true] { color: var(--paper); background: var(--ink) }
+.p3 :is(button,canvas):focus-visible { outline: 2px solid currentColor; outline-offset: -5px }
+.p3 button:active { transform: scale(.96) }
+@media (hover: hover) {
+  .p3 button:hover { color: var(--paper); background: var(--ink) }
+  .p3 .p3-full:hover { color: var(--ink); background: #e2e2df }
+  .p3 .p3-retry:hover { color: var(--ink); background: transparent; text-decoration: underline }
+}
+.p3-stage {
+  grid-area: stage;
+  height: 65vh;
+  height: min(65svh, 76vw);
+  position: relative;
+  min-width: 0;
+}
+.p3-surface, .p3 .p3-still {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.p3 .p3-still { object-fit: contain; padding-block: 4svh; box-sizing: border-box }
+.p3 .p3-still[data-top] { padding-block: 0 }
+.p3-note {
+  grid-area: note;
+  justify-content: center;
+  gap: .75em;
+  min-height: 1.5em;
+  text-align: center;
+  color: #61615e;
+  font-size: clamp(15px, 1.16vw, 19px);
+}
+.p3 .p3-retry { background: transparent; text-decoration: underline; text-underline-offset: .18em }
+.p3-footer { grid-area: footer; min-height: var(--p3-btn); justify-content: space-between; gap: var(--p3-space); margin-top: var(--p3-space) }
+.p3-views { flex-shrink: 0 }
+.p3-views button { padding: .5em clamp(10px, 1.4vw, 26px) }
+.p3-hint { margin: 0; line-height: 1.18; text-align: right }
+.p3-sr {
+  position: absolute;
+  width: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.p3.is-open {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  margin: 0;
+  padding-top: max(var(--gutter), env(safe-area-inset-top));
+  padding-bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  grid-template-rows: auto minmax(120px,1fr) auto auto;
+}
+.p3.is-open .p3-stage { height: 100% }
+html:has(.p3.is-open) { overflow: hidden }
+@media (max-width: 1000px) {
+  .p3-views button { padding-inline: 10px }
+}
+@media (max-width: 790px) {
+  .p3 {
+    --p3-space: 14px;
+    --p3-btn: 44px;
+    grid-template-areas: "title full" "stage stage" "note zoom" "footer footer";
+  }
+  .p3 .heading { grid-column: 1 / -1; padding-right: calc(var(--p3-btn) + 10px) }
+  .p3-tools { display: contents }
+  .p3-full { grid-area: full; justify-self: end; z-index: 1 }
+  .p3-zoom { grid-area: zoom; justify-self: end; margin-left: 8px }
+  .p3-stage { height: min(78vw, 55svh) }
+  .p3-note { justify-content: flex-start; text-align: left; min-height: var(--p3-btn); flex-wrap: wrap }
+  .p3.is-fallback .p3-note { grid-column: 1 / -1 }
+  .p3-footer { display: grid; grid-template-columns: minmax(0, 1fr) }
+  .p3-views { display: grid; grid-template-columns: .95fr 1.22fr 1.05fr .86fr }
+  .p3-views button { padding-inline: 2px; min-width: 0; white-space: nowrap }
+  .p3-hint { text-align: left }
+}
+@media (max-width: 390px) {
+  .p3-views { font-size: 15px }
+  .p3-note { font-size: 14px }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .p3.is-open {
+    --p3-btn: 38px;
+    --p3-space: 9px;
+    --p3-type: 15px;
+    padding: 10px 15px;
+    grid-template-areas: "title tools" "stage stage" "footer footer";
+    grid-template-rows: auto minmax(125px,1fr) auto;
+  }
+  .p3.is-open .heading { grid-area: title; font-size: 32px; padding: 0 }
+  .p3.is-open:not(.is-fallback) .p3-note { display: none }
+  .p3.is-open.is-fallback { grid-template-areas: "title tools" "stage stage" "note note" "footer footer"; grid-template-rows: auto minmax(100px,1fr) auto auto }
+  .p3.is-open .p3-tools { display: flex; grid-area: tools }
+  .p3.is-open .p3-footer { display: flex }
+  .p3.is-open .p3-views { display: flex }
+  .p3.is-open .p3-views button { padding-inline: 8px }
+  .p3.is-open .p3-hint { font-size: 14px; text-align: right }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p3 button { transition: none }
+}
+.p3 .p3-views [aria-pressed=true] { color: var(--ink); background: var(--acid) }

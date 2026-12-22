@@ -1,0 +1,88 @@
+.phase-film {
+  --film-size: clamp(44px, 3.85vw, 72px);
+  --film-inset: var(--gutter, 24px);
+  position: relative;
+  width: 100%;
+  height: max(50vw, 100svh);
+  aspect-ratio: 16 / 9;
+  background: var(--fog, #f2f2f0);
+  overflow: hidden;
+  isolation: isolate;
+}
+.phase-film .film-a11y {
+  position: absolute;
+  width: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.phase-film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 14% 50%;
+}
+.phase-film .film-tools {
+  display: flex;
+  gap: 3px;
+  position: absolute;
+  bottom: max(var(--film-inset), env(safe-area-inset-bottom, 0px));
+  left: max(var(--film-inset), env(safe-area-inset-left, 0px));
+  right: max(var(--film-inset), env(safe-area-inset-right, 0px));
+  pointer-events: none;
+}
+.phase-film [hidden] { display: none }
+.phase-film button, .phase-film .film-file {
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  width: var(--film-size);
+  height: var(--film-size);
+  color: var(--paper, white);
+  background: var(--ink, #0b0b0b);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+.phase-film .film-file {
+  position: absolute;
+  left: var(--film-inset);
+  bottom: var(--film-inset);
+  width: auto;
+  padding-inline: 1em;
+}
+.phase-film .film-full { margin-left: auto }
+.phase-film button svg {
+  display: block;
+  width: 49%;
+  height: 49%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.phase-film .film-play svg { width: 43%; height: 43%; fill: currentColor; stroke: none }
+.phase-film .when-playing,
+.phase-film .when-audible,
+.phase-film .when-full,
+.phase-film.is-playing .when-paused,
+.phase-film.has-audio .when-muted,
+.phase-film.is-full .when-windowed { display: none }
+.phase-film.is-playing .when-playing,
+.phase-film.has-audio .when-audible,
+.phase-film.is-full .when-full { display: initial }
+.phase-film button:focus-visible { outline: 3px solid var(--acid, #ebf526); outline-offset: 2px }
+.phase-film button:active { transform: scale(.95) }
+@media (hover: hover) {
+  .phase-film button:hover { color: var(--ink, #0b0b0b); background: var(--acid, #ebf526) }
+}
+@media (max-width: 760px) {
+  .phase-film { --film-inset: 16px }
+}
+@media (max-aspect-ratio: 7/5) {
+  .phase-film video { object-position: var(--focus, 0%) center }
+}
+.phase-film.is-full { width: 100%; height: 100%; background: black }
+.phase-film.is-full video, .phase-film video:fullscreen { object-fit: contain; object-position: center }

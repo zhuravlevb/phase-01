@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн-система phase⁰¹</title>
+<link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="style.css">
+<style>
+body{padding:var(--gutter)}main{max-width:1800px;margin:auto}header,.palette,.guide,header a,.sample,.control,.back{display:flex;align-items:center;justify-content:space-between}
+header,.small{font-size:var(--small)}header a{gap:12px}
+h1{font-size:inherit;font-weight:400}h2,h3{font-weight:400;margin:0}
+.guide{gap:var(--gutter);margin:7vw auto 5vw}
+.guide img{width:53%}
+.guide div{width:36%;max-width:23em}
+.guideline{display:grid;grid-template-columns:30fr 70fr;gap:var(--gutter);border-top:1px solid var(--edge);padding:26px 0 clamp(50px,7vw,125px)}
+.guideline h2{font-size:clamp(28px,3.8vw,60px);letter-spacing:-.02em;line-height:1}
+p{line-height:1.28;text-wrap:pretty}p+p,.control+p,.miniature+p{margin-top:20px}
+.palette{gap:8px;align-items:stretch}
+.palette div{flex:1;padding:12px;min-height:clamp(120px,13vw,230px);display:flex;flex-direction:column;justify-content:space-between;align-items:start;font-size:var(--small)}
+.palette button{font-size:inherit}
+.palette button:hover{text-decoration:underline}
+#message{font-size:var(--small);padding-top:12px;min-height:36px;color:var(--muted)}
+.white{background:var(--paper);outline:1px solid var(--edge);outline-offset:-1px}
+.chip{background:var(--fog)}.dark{background:var(--ink);color:var(--paper)}.acid{background:var(--acid)}.gray{background:var(--muted);color:var(--paper)}
+.sample{align-items:flex-start;gap:4vw}.sample img{width:42%}
+.control{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.control .action{gap:2em}
+.demo{padding-block:26px;border-bottom:1px solid var(--edge)}
+.demo:first-child{padding-top:0}
+.demo:last-child{border-bottom:0}
+.demo p{font-size:var(--small);color:var(--muted);margin:18px 0 0}
+.example{font-size:var(--lead);max-width:22em}
+.gallery-guide{display:grid;grid-template-columns:46fr 54fr;gap:clamp(6px,.65vw,14px);margin-bottom:20px}
+.gallery-guide img{height:100%;object-fit:cover}
+.back{margin:0 auto 20px;font-size:var(--lead)}
+@media(max-width:850px){.guide{margin-block:14vw 9vw;display:block}.guide img{width:86%}.guide div{width:100%;margin-top:34px}.guideline{display:block}.guideline h2{margin-bottom:26px}.palette{display:grid;grid-template-columns:repeat(2,1fr)}.sample{display:block}.sample img{width:90%;margin-bottom:20px}.gallery-guide{display:block}.gallery-guide img+img{display:none}.guideline .heading{font-size:10vw}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Дизайн-система</h1><a href="index.html">К сайту <svg><use href="#arrow"/></svg></a></header>
+<div class="guide"><img src="assets/phase.svg" width="2500" height="716" alt="phase 01"><div><p>Слово phase набрано в Forma DJR Banner Medium, индекс 01 в Banner Bold. В SVG сохранены кривые исходных букв. Знак можно растянуть на весь экран.</p><p><a href="assets/phase.svg" download="phase-01.svg"><u>Скачать знак в SVG</u></a></p></div></div>
+<section class="guideline">
+<h2>Принцип</h2>
+<div class="sample"><img src="images/paper-860.webp" width="860" height="860" alt="Колонка под углом"><div><p>Знак занимает всю ширину между полями. Пока читатель листает страницу, колонка поднимается поверх букв. Ракурс остаётся прежним.</p><p>Вокруг неё оставляем свободное белое поле. В финале фильма оно занимает всю комнату.</p></div></div>
+</section>
+<section class="guideline"><h2>Палитра</h2>
+<div><div class="palette"><div class="white">Бумага<button>#FFFFFF</button></div><div class="chip">Фон 3D<button>#F2F2F0</button></div><div class="gray">Подпись<button>#565654</button></div><div class="dark">Текст<button>#0B0B0B</button></div><div class="acid">Акцент<button>#EBF526</button></div></div>
+<div id="message" aria-live="polite">Нажмите на код, чтобы скопировать цвет.</div>
+<p>Холодным жёлтым выделяем кнопку на корпусе, стрелки покупки, выбранный ракурс и ссылку наверх. Светодиоды всегда белые.</p></div>
+</section>
+<section class="guideline"><h2>Forma DJR</h2><div>
+<div class="demo"><h3 class="heading">Прибавьте<br>тишины</h3><p>Заголовок. Regular, оптический размер 48, интерлиньяж 96%. На большом экране размер равен 7,3% ширины окна, на телефоне 11,7%.</p></div>
+<div class="demo"><div class="example">Микрофоны улавливают гул с улицы.</div><p>Основной текст. Regular, 20–42 пикселя, интерлиньяж 115%. На телефоне 21–28 пикселей.</p></div>
+<div class="demo"><div class="small">На 1% горит одна точка.</div><p>Подпись. Regular, 16–24 пикселя. Запасная гарнитура Inter. В знаке сочетаются Banner Medium и Banner Bold.</p></div>
+</div></section>
+<section class="guideline"><h2>Сетка</h2><div>
+<div class="gallery-guide"><img src="images/deck-1600.webp" width="1600" height="900" alt="Деталь верхней панели"><img src="images/weave-640.webp" width="640" height="573" alt="Плетение ткани"></div>
+<p>Сверху и по бокам у знака одинаковые поля. Их ширина равна 2,4% ширины окна, от 18 до 48 пикселей. По левому краю знака выравниваем заголовок, описание и кнопку.</p>
+<p>В паре один снимок занимает 46% ширины, другой 54%. Между ними остаётся от 6 до 14 пикселей. При ширине окна до 760 пикселей снимки встают один под другим.</p></div></section>
+<section class="guideline"><h2>Управление</h2><div>
+<div class="control"><a class="action buy" href="index.html#intro">К покупке <svg class="upright" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<p>Обе кнопки «Купить» открывают одну корзину. В ней можно изменить количество колонок и оформить пробный заказ без оплаты.</p>
+<p>Питание и интенсивность регулируют прямо на модели. Нажмите жёлтую кнопку или потяните металлическую ручку. На минимуме горит одна точка. Если выключить колонку, погаснет и она.</p>
+</div></section>
+<section class="guideline"><h2>Движение</h2><div>
+<p>Сначала появляется колонка, за ней описание и цена. При прокрутке снимки и подписи поднимаются на 22 пикселя за 650 мс.</p>
+<p>Фильм занимает весь экран и запускается без звука. На узком экране кадр следует за действием. В полноэкранном проигрывателе виден весь кадр 16:9.</p>
+<p>Если в системе включено сокращение движения, первый экран сразу показывает всю композицию. Фильм запускается по нажатию.</p></div></section>
+<a href="index.html" class="back">Открыть phase⁰¹ <svg><use href="#arrow"/></svg></a>
+</main>
+<svg class="icons" aria-hidden="true"><symbol id="arrow" viewBox="0 0 32 32"><path d="M2 16h27M16 3l13 13-13 13"/></symbol></svg>
+<script>
+for(const b of document.querySelectorAll('.palette button')) b.onclick=async()=>{const v=b.textContent;try{await navigator.clipboard.writeText(v);document.querySelector('#message').textContent='Скопировано '+v}catch{const range=document.createRange();range.selectNodeContents(b);const s=window.getSelection();s.removeAllRanges();s.addRange(range);document.querySelector('#message').textContent='Код выделен. Скопируйте его с клавиатуры.'}}
+</script>
+</body></html>
